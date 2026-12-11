@@ -69,6 +69,7 @@ const buildStockIndex = (products) => {
   };
 
   products.forEach((product) => {
+    if (product.posterArchived === true) return;
     add(product.barcode, product.amount);
     const modifications = Array.isArray(product.modifications)
       ? product.modifications

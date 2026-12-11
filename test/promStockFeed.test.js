@@ -94,3 +94,18 @@ test("rejects duplicate barcodes", () => {
     /PROM_FEED_DUPLICATE_BARCODES:same/
   );
 });
+
+test("uses the recreated active product and zeroes archived-only variants", () => {
+  for (const archivedFirst of [true, false]) {
+    const archived = {
+      barcode: "parent-code", amount: 9, posterArchived: true,
+      modifications: [{ barcode: "size-s", size_left: 8 }],
+    };
+    const active = { barcode: "parent-code", amount: 1, posterArchived: false };
+    const workbook = workbookFixture();
+    updateWorkbookStock(workbook, archivedFirst ? [archived, active] : [active, archived]);
+    const sheet = workbook.getWorksheet("Export Products Sheet");
+    assert.deepEqual(sheet.getRow(2).values.slice(1, 5), ["parent-code", "+", 1, "prom-1"]);
+    assert.deepEqual(sheet.getRow(3).values.slice(1, 5), ["size-s", "-", 0, "prom-2"]);
+  }
+});

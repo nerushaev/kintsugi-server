@@ -37,7 +37,7 @@ const getPromStockFeed = async (req, res) => {
         { "modifications.barcode": { $in: barcodes } },
       ],
     },
-    "barcode amount modifications"
+    "barcode amount modifications posterArchived"
   ).lean();
   const updatedRows = updateWorkbookStock(workbook, products);
   const output = await workbook.xlsx.writeBuffer();
